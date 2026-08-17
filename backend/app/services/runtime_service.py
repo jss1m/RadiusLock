@@ -376,17 +376,41 @@ class RuntimeService:
         total = service["successful"] + service["failed"]
         decision_rows = self.db.all("SELECT decision,COUNT(*) count FROM decisions GROUP BY decision")
         decisions = {row["decision"].lower(): row["count"] for row in decision_rows}
+        last_decision = self.db.one(
+            "SELECT capability_id,decision,br_delta,impact_score,blocked_before_acquisition "
+            "FROM decisions ORDER BY id DESC LIMIT 1"
+        )
+        pre_execution_blocks = self.db.one(
+            "SELECT COUNT(*) count FROM decisions WHERE blocked_before_acquisition=1"
+        )["count"]
+        high_impact_blocks = self.db.one(
+            "SELECT COUNT(*) count FROM decisions "
+            "WHERE impact_score>=70 AND decision IN ('DENY','REQUIRE_APPROVAL','RATE_LIMIT')"
+        )["count"]
         current_br = self.blast_engine.total_score(set(state["effective"]), self.catalog())
         return {
             "workload": workload.model_dump(mode="json"),
+            "contract": self.contract().model_dump(mode="json"),
             "capabilities": state,
-            "blast_radius": {"current": current_br},
+            "blast_radius": {
+                "current": current_br,
+                "last_projected": (
+                    round(current_br + last_decision["br_delta"], 2)
+                    if last_decision else current_br
+                ),
+                "last_delta": last_decision["br_delta"] if last_decision else 0,
+            },
             "service_health": {
                 "availability_percent": round(service["successful"] / total * 100, 2) if total else 100,
                 "successful_requests": service["successful"], "failed_requests": service["failed"],
                 "average_latency_ms": round(service["total_latency_ms"] / total, 3) if total else 0,
                 "status": "HEALTHY" if not total or service["successful"] / total >= 0.95 else "DEGRADED",
             },
+            "protection": {
+                "pre_execution_blocks": pre_execution_blocks,
+                "high_impact_blocks": high_impact_blocks,
+            },
+            "last_authorization": last_decision,
             "enforcement": decisions,
         }
 

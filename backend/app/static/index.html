@@ -3,45 +3,162 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>RadiusLock — Runtime Authority Control</title>
+  <meta name="description" content="RadiusLock defensive runtime authority resilience research prototype">
+  <title>RadiusLock — Runtime Authority Resilience</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <aside>
-    <div class="brand"><span>R</span> RadiusLock</div>
-    <div class="subtitle">Runtime authority control</div>
-    <nav>
+    <a class="brand" href="#overview"><span>R</span><b>RadiusLock</b></a>
+    <p class="subtitle">Runtime Authority Resilience</p>
+    <nav aria-label="Primary navigation">
       <a class="active" href="#overview">Overview</a>
-      <a href="#capabilities">Capability Contract</a>
+      <a href="#why">Why RadiusLock?</a>
+      <a href="#hadatha">Hadatha Demo</a>
+      <a href="#contract">Capability Contract</a>
       <a href="#validation">Validation Lab</a>
+      <a href="#innovation">Innovation</a>
       <a href="#audit">Audit Timeline</a>
       <a href="/docs">API Reference</a>
     </nav>
-    <div class="boundary">LOCAL DEFENSIVE LAB<br><b>Pre-execution enforcement</b></div>
+    <div class="boundary">FUNCTIONAL DEFENSIVE MVP<br><b>Safe simulated environment</b></div>
   </aside>
+
   <main>
-    <header>
-      <div><p class="eyebrow">ORDER SERVICE / PROTECTED WORKLOAD</p><h1>Effective Authority</h1></div>
-      <button id="run">Run full validation</button>
-    </header>
-    <section id="overview" class="grid metrics">
-      <article><label>Risk score</label><strong id="risk">—</strong><small id="riskLevel">—</small></article>
-      <article><label>Runtime state</label><strong id="state">—</strong><small>Adaptive Capability Contraction</small></article>
-      <article><label>Current BR score</label><strong id="br">—</strong><small>Consequence weighted</small></article>
-      <article><label>Service availability</label><strong id="availability">—</strong><small id="health">—</small></article>
+    <section id="overview" class="hero">
+      <div class="hero-copy">
+        <span class="badge">RESEARCH PROTOTYPE</span>
+        <p class="eyebrow">ORDER SERVICE / PROTECTED WORKLOAD</p>
+        <h1>Keep the service.<br><em>Contract the authority.</em></h1>
+        <p class="lede">When runtime risk rises, RadiusLock reduces a workload toward its explicitly verified service function. Any material re-expansion is evaluated before acquisition using projected blast-radius growth and immediate consequence context.</p>
+        <div class="hero-actions">
+          <button id="run">Run full validation</button>
+          <a class="secondary-action" href="#hadatha">Open 2–4 minute demo</a>
+        </div>
+      </div>
+      <div class="flow-card" aria-label="RadiusLock control sequence">
+        <div><span>01</span><b>Risk rises</b><small>Safe signal enters the lab</small></div>
+        <i>↓</i>
+        <div><span>02</span><b>Authority contracts</b><small>Verified service function remains</small></div>
+        <i>↓</i>
+        <div><span>03</span><b>BRΔ evaluated</b><small>Expansion is checked pre-execution</small></div>
+      </div>
     </section>
-    <section class="split" id="capabilities">
-      <article class="panel"><div class="panel-head"><h2>Capability state</h2><span class="badge">Verified contract v1</span></div><div id="capabilityLists"></div></article>
-      <article class="panel"><div class="panel-head"><h2>Enforcement outcomes</h2><span class="live">LIVE</span></div><div id="decisions" class="decision-list"></div></article>
+
+    <section class="problem-grid" aria-label="The operational containment problem">
+      <article><span class="card-number">01</span><h2>Leave it running</h2><p>Availability remains, but a suspicious workload may retain excessive authority.</p></article>
+      <article><span class="card-number">02</span><h2>Isolate completely</h2><p>Containment increases, but the business service may stop.</p></article>
+      <article class="accent-card"><span class="card-number">03</span><h2>RadiusLock path</h2><p>Contract authority while preserving explicitly verified service capabilities.</p></article>
     </section>
-    <section class="panel" id="validation">
-      <div class="panel-head"><div><p class="eyebrow">MEASURABLE EVIDENCE</p><h2>Validation Lab</h2></div><span id="validationStatus" class="badge neutral">NOT RUN</span></div>
-      <div id="validationGrid" class="validation-grid"><p>Run the deterministic defensive scenario to generate evidence.</p></div>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">LIVE SECURITY STATE</p><h2>What is true right now</h2></div>
+      <span id="refreshState" class="live"><i></i> LIVE</span>
     </section>
-    <section class="panel" id="audit">
-      <div class="panel-head"><h2>Audit timeline</h2><span>Newest first</span></div>
+    <section class="status-grid">
+      <article><label>Workload</label><strong id="workload">—</strong><small>Protected demo service</small></article>
+      <article><label>Risk</label><strong id="risk">—</strong><small id="riskLevel">—</small></article>
+      <article><label>State</label><strong id="state">—</strong><small>Adaptive contraction</small></article>
+      <article><label>Contract</label><strong id="contractVersion">—</strong><small>Explicitly verified</small></article>
+      <article><label>Service health</label><strong id="health">—</strong><small id="availability">—</small></article>
+    </section>
+
+    <section class="overview-grid">
+      <article class="panel authority-panel">
+        <div class="panel-head"><div><p class="eyebrow">AUTHORITY</p><h2>Capability state</h2></div><span id="authorityRatio" class="large-stat">—</span></div>
+        <div id="capabilityLists"></div>
+      </article>
+      <article class="panel compact-panel">
+        <div class="panel-head"><div><p class="eyebrow">BRΔ</p><h2>Blast-radius evidence</h2></div></div>
+        <dl class="metric-list">
+          <div><dt>Current BR</dt><dd id="br">—</dd></div>
+          <div><dt>Last projected BR</dt><dd id="projectedBr">—</dd></div>
+          <div><dt>Last BRΔ</dt><dd id="brDelta">—</dd></div>
+        </dl>
+      </article>
+      <article class="panel compact-panel">
+        <div class="panel-head"><div><p class="eyebrow">PROTECTION</p><h2>Pre-execution controls</h2></div></div>
+        <dl class="metric-list">
+          <div><dt>Pre-execution blocks</dt><dd id="preBlocks">—</dd></div>
+          <div><dt>High-impact blocks</dt><dd id="impactBlocks">—</dd></div>
+          <div><dt>Average service latency</dt><dd id="serviceLatency">—</dd></div>
+        </dl>
+      </article>
+    </section>
+
+    <section id="why" class="panel narrative-panel">
+      <div class="section-heading inside"><div><p class="eyebrow">WHY RADIUSLOCK?</p><h2>A complementary control layer</h2></div></div>
+      <div class="comparison">
+        <div><span>Traditional detection</span><p>Attack → Detection → Investigation → Response</p></div>
+        <div class="highlight"><span>RadiusLock hypothesis</span><p>Risk → Authority Contraction → BRΔ Evaluation → Pre-Execution Control</p></div>
+      </div>
+      <p class="note">RadiusLock does not replace EDR/XDR or isolation. It demonstrates a third response path: preserve verified service function while reducing the authority exposed to a suspicious workload.</p>
+    </section>
+
+    <section id="hadatha" class="demo-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">COMPETITION MODE</p><h2>Hadatha Demo</h2></div>
+        <button id="demoNext">Start Hadatha Demo</button>
+      </div>
+      <p class="section-intro">One safe, sequential scenario designed for a 2–4 minute review. Every displayed value comes from the running backend.</p>
+      <div class="demo-layout">
+        <ol id="demoSteps" class="demo-steps">
+          <li data-step="1"><span>1</span><div><b>Healthy</b><small>Establish service and authority</small></div></li>
+          <li data-step="2"><span>2</span><div><b>Suspicious event</b><small>Simulate credential-access signal</small></div></li>
+          <li data-step="3"><span>3</span><div><b>Authority contraction</b><small>Preserve verified function</small></div></li>
+          <li data-step="4"><span>4</span><div><b>Dangerous expansion</b><small>Evaluate identity.admin.assume</small></div></li>
+          <li data-step="5"><span>5</span><div><b>Existing-authority abuse</b><small>BRΔ + immediate impact</small></div></li>
+        </ol>
+        <article class="demo-console">
+          <div class="console-head"><span>LIVE EVIDENCE</span><b id="demoStatus">READY</b></div>
+          <div id="demoEvidence" class="console-body">
+            <p>Start the guided scenario. No exploit, real credential, external target, or destructive system action is used.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contract" class="panel">
+      <div class="section-heading inside">
+        <div><p class="eyebrow">EXPLICIT TRUST</p><h2>Verified Service Capability Contract</h2></div>
+        <span id="contractBadge" class="badge">VERSION —</span>
+      </div>
+      <p class="section-intro">Trust comes from a reviewed service contract—not an automatically learned behavioral baseline.</p>
+      <div class="contract-grid">
+        <div><h3><span class="check">✓</span> Verified for Order Service</h3><div id="verifiedContract" class="contract-list"></div></div>
+        <div><h3><span class="cross">×</span> Not required / restricted</h3><div id="restrictedContract" class="contract-list"></div></div>
+      </div>
+    </section>
+
+    <section id="validation" class="panel">
+      <div class="section-heading inside">
+        <div><p class="eyebrow">MEASURED, NOT DECORATIVE</p><h2>Validation Lab</h2></div>
+        <span id="validationStatus" class="badge neutral">NOT RUN</span>
+      </div>
+      <p class="section-intro">Four executable tests derive PASS or FAIL from observed authority, service, enforcement, and timing evidence.</p>
+      <div id="validationGrid" class="validation-grid"><p>Run the deterministic validation to generate evidence.</p></div>
+      <div id="impactComparison" class="impact-comparison"></div>
+    </section>
+
+    <section id="innovation" class="innovation-section">
+      <div class="section-heading"><div><p class="eyebrow">TECHNICAL INNOVATION</p><h2>The primitive is the sequence—not the dashboard</h2></div></div>
+      <div class="innovation-grid">
+        <article><span>01</span><h3>Verified Contract</h3><p>Defines the minimum authority required for service function.</p></article>
+        <article><span>02</span><h3>Risk-Triggered Contraction</h3><p>Reduces Effective Authority when configured risk crosses the threshold.</p></article>
+        <article><span>03</span><h3>BRΔ Authorization</h3><p>Projects consequence-weighted blast-radius growth before acquisition.</p></article>
+        <article><span>04</span><h3>Immediate Impact</h3><p>Controls dangerous use of authority the workload already holds.</p></article>
+      </div>
+      <div class="equation">Verified Function + Runtime Risk + Authority Contraction + Projected BRΔ + Immediate Consequence <b>→ Pre-Execution Authorization</b></div>
+    </section>
+
+    <section id="audit" class="panel">
+      <div class="section-heading inside"><div><p class="eyebrow">TRACEABLE EVIDENCE</p><h2>Audit timeline</h2></div><span>Newest first</span></div>
       <div id="timeline" class="timeline"></div>
     </section>
+
+    <footer>
+      <b>RadiusLock</b> · Functional Defensive MVP / Research Prototype · Application-layer safe simulation
+    </footer>
   </main>
   <script src="/app.js"></script>
 </body>

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pytest
 from app.enforcement import CapabilityGateway, EnforcementDenied
@@ -9,11 +10,33 @@ from app.enforcement.network_adapter import NetworkAdapter
 from app.enforcement.secrets_adapter import SecretsAdapter
 from app.models.domain import Decision, OperationContext, RiskEventRequest, WorkloadState
 
+ROOT = Path(__file__).resolve().parents[1]
+
 
 def trigger_contraction(runtime) -> None:
     runtime.apply_risk_event(
         "order-service", RiskEventRequest(event_type="credential_access_attempt")
     )
+
+
+def test_hadatha_evidence_package_is_complete():
+    evidence_dir = ROOT / "docs" / "hadatha"
+    expected = {
+        "PROJECT_SUMMARY.md",
+        "INNOVATION.md",
+        "VALIDATION_RESULTS.md",
+        "TECHNICAL_ARCHITECTURE.md",
+        "FEASIBILITY.md",
+        "LIMITATIONS.md",
+        "DEMO_GUIDE.md",
+        "EVIDENCE_INDEX.md",
+    }
+    assert {path.name for path in evidence_dir.glob("*.md")} == expected
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "Functional Defensive MVP / Research Prototype" in readme
+    assert "Runtime Authority Resilience Layer" in readme
+    assert "LICENSE NOT SELECTED" in readme
 
 
 def test_risk_threshold_boundaries(runtime):

@@ -70,7 +70,23 @@ def test_full_validation_lab_passes(runtime):
     assert result["status"] == "PASS"
     assert result["service_continuity"]["availability_percent"] == 100
     assert result["pre_execution_enforcement"]["false_allows"] == 0
+    assert (
+        result["pre_execution_enforcement"][
+            "protected_resources_reached_by_denied_requests"
+        ]
+        == 0
+    )
+    assert result["pre_execution_enforcement"]["identity_admin"][
+        "protected_resource_reached"
+    ] is False
     assert result["immediate_impact_protection"]["protected_resource_executed"] is False
+    normal = result["immediate_impact_protection"]["normal_operation"]
+    mass = result["immediate_impact_protection"]["mass_operation"]
+    assert normal["decision"] == "ALLOW"
+    assert normal["impact_level"] == "LOW"
+    assert mass["decision"] == "DENY"
+    assert mass["impact_level"] == "CRITICAL"
+    assert mass["br_delta"] == 0
 
 
 def test_rest_api_end_to_end(tmp_path, api_client_factory):
@@ -90,3 +106,16 @@ def test_rest_api_end_to_end(tmp_path, api_client_factory):
     )
     assert denied.status_code == 200
     assert denied.json()["decision"] == "DENY"
+    metrics = client.get("/api/metrics").json()
+    assert metrics["blast_radius"]["last_delta"] > 0
+    assert metrics["protection"]["pre_execution_blocks"] == 1
+    assert metrics["contract"]["version"] == 1
+
+
+def test_competition_console_is_served(tmp_path, api_client_factory):
+    client = api_client_factory(tmp_path / "competition-console.db")
+    dashboard = client.get("/")
+    assert dashboard.status_code == 200
+    assert "Hadatha Demo" in dashboard.text
+    assert "Verified Service Capability Contract" in dashboard.text
+    assert "Functional Defensive MVP" in dashboard.text

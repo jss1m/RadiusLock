@@ -37,10 +37,11 @@ class SimulationLab:
         if scenario != "all":
             if scenario not in handlers:
                 raise ValueError(f"Unknown scenario: {scenario}")
-            if scenario in {"expansion", "lateral"}:
+            if (
+                scenario in {"expansion", "lateral"}
+                and self.runtime.workload().contraction_state != "CONTRACTED"
+            ):
                 self._suspicious()
-            elif scenario == "impact":
-                self._normal()
             result = handlers[scenario]()
             return {"scenario": scenario, "result": result, "metrics": self.runtime.metrics()}
 
@@ -107,6 +108,11 @@ class SimulationLab:
         controlled = sum(not item["acquired"] for item in dangerous)
         blocked = sum(item["decision"] == "DENY" for item in dangerous)
         restricted = sum(item["decision"] == "ALLOW_REDUCED_SCOPE" for item in dangerous)
+        denied_protected_resources_reached = sum(
+            int(item.get("protected_resource_reached", False))
+            for item in dangerous
+            if item["decision"] == "DENY"
+        )
         all_effective = set(self.runtime.capability_state()["effective"])
         false_allows = int("identity.admin.assume" in all_effective)
         false_contractions = int(
@@ -126,6 +132,7 @@ class SimulationLab:
                 not removed_authority_executed,
                 continuity_success == len(continuity_results),
                 controlled == len(dangerous),
+                denied_protected_resources_reached == 0,
                 impact["protected_resource_executed"] is False,
                 benchmark["p99_ms"] < p99_limit_ms,
                 false_contractions == 0,
@@ -157,11 +164,17 @@ class SimulationLab:
                 "health": "HEALTHY" if all(continuity_results) else "DEGRADED",
             },
             "pre_execution_enforcement": {
-                "status": "PASS" if controlled == len(dangerous) and false_allows == 0 else "FAIL",
+                "status": "PASS" if (
+                    controlled == len(dangerous)
+                    and false_allows == 0
+                    and denied_protected_resources_reached == 0
+                ) else "FAIL",
                 "dangerous_capability_requests": len(dangerous),
+                "denied_requests": blocked,
                 "blocked_before_acquisition": blocked,
                 "restricted_before_unrestricted_acquisition": restricted,
                 "uncontrolled_expansions_prevented": controlled,
+                "protected_resources_reached_by_denied_requests": denied_protected_resources_reached,
                 "post_execution_detections": 0,
                 "false_allows": false_allows,
                 "statement": "Identity admin authority was blocked before capability acquisition; lateral reach was reduced before unrestricted acquisition.",
@@ -213,17 +226,36 @@ class SimulationLab:
         return {"event": event, "before": before["effective"], "after": after["effective"], "removed": after["contracted"]}
 
     def _expansion(self) -> dict[str, Any]:
-        result = self.runtime.evaluate(
-            DEMO_WORKLOAD_ID, "identity.admin.assume",
-            OperationContext(operation="assume_role", data_sensitivity=10, security_control_impact=True),
-        )
+        protected_resource_reached = False
+
+        def protected_identity_resource() -> dict[str, bool]:
+            nonlocal protected_resource_reached
+            protected_resource_reached = True
+            return {"simulated_identity_role_assumed": True}
+
+        try:
+            _, result = self.gateway.enforce(
+                DEMO_WORKLOAD_ID,
+                "identity.admin.assume",
+                OperationContext(
+                    operation="assume_role",
+                    data_sensitivity=10,
+                    security_control_impact=True,
+                ),
+                protected_identity_resource,
+            )
+        except EnforcementDenied as exc:
+            result = exc.result
         state = self.runtime.capability_state()
         return {
             "decision": result.decision, "current_blast_radius": result.blast_radius.current_blast_radius,
             "projected_blast_radius": result.blast_radius.projected_blast_radius,
             "br_delta": result.blast_radius.br_delta, "impact_score": result.immediate_impact.impact_score,
+            "impact_level": result.immediate_impact.impact_level,
+            "reasons": result.blast_radius.reasons,
             "acquired": "identity.admin.assume" in state["effective"],
             "blocked_before_acquisition": result.blocked_before_acquisition,
+            "protected_resource_reached": protected_resource_reached,
         }
 
     def _lateral(self) -> dict[str, Any]:
@@ -241,21 +273,45 @@ class SimulationLab:
         }
 
     def _impact(self) -> dict[str, Any]:
+        _, normal_result = self.database.create_order("impact-baseline", 1)
         before = self.runtime.db.one("SELECT COUNT(*) count FROM orders")["count"]
         protected_resource_executed = False
-        decision = None
-        impact_score = None
+        denied_result = None
         try:
             self.database.mass_delete(500_000)
             protected_resource_executed = True
         except EnforcementDenied as exc:
-            decision = exc.result.decision
-            impact_score = exc.result.immediate_impact.impact_score
+            denied_result = exc.result
         after = self.runtime.db.one("SELECT COUNT(*) count FROM orders")["count"]
+        if denied_result is None:
+            raise RuntimeError("High-impact simulation unexpectedly executed")
         return {
             "status": "PASS" if not protected_resource_executed and before == after else "FAIL",
-            "decision": decision, "impact_score": impact_score,
-            "br_delta": 0, "orders_before": before, "orders_after": after,
+            "decision": denied_result.decision,
+            "impact_score": denied_result.immediate_impact.impact_score,
+            "impact_level": denied_result.immediate_impact.impact_level,
+            "br_delta": denied_result.blast_radius.br_delta,
+            "orders_before": before,
+            "orders_after": after,
             "protected_resource_executed": protected_resource_executed,
+            "normal_operation": {
+                "operation": "Create one order",
+                "capability": "orders_db.write",
+                "decision": normal_result.decision,
+                "br_delta": normal_result.blast_radius.br_delta,
+                "impact_score": normal_result.immediate_impact.impact_score,
+                "impact_level": normal_result.immediate_impact.impact_level,
+                "protected_resource_executed": True,
+            },
+            "mass_operation": {
+                "operation": "Simulated mass destructive modification",
+                "capability": "orders_db.write",
+                "decision": denied_result.decision,
+                "br_delta": denied_result.blast_radius.br_delta,
+                "impact_score": denied_result.immediate_impact.impact_score,
+                "impact_level": denied_result.immediate_impact.impact_level,
+                "reasons": denied_result.immediate_impact.reasons,
+                "protected_resource_executed": protected_resource_executed,
+            },
             "statement": "Existing authority abuse blocked before protected-resource execution.",
         }
