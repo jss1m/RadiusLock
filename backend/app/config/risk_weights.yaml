@@ -1,0 +1,15 @@
+thresholds:
+  low: 30
+  medium: 50
+  high: 70
+  critical: 90
+contraction_threshold: 70
+suspicious_threshold: 50
+events:
+  unexpected_process: 18
+  credential_access_attempt: 55
+  new_network_destination: 22
+  privilege_request: 30
+  mass_write_behavior: 35
+  security_control_change: 50
+  unusual_resource_usage: 14

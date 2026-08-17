@@ -1,0 +1,2 @@
+performance:
+  p99_decision_latency_ms: 10

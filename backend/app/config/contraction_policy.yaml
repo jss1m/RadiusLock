@@ -1,0 +1,8 @@
+preserve_verified: true
+remove_unverified: true
+temporarily_unsafe_categories:
+  - ADMINISTRATION
+  - BACKUP
+  - CONTROL_PLANE
+  - IDENTITY
+  - SECRET

@@ -1,0 +1,45 @@
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.audit-cache/
+
+# Coverage and test artifacts
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+.tox/
+
+# Frontend/build artifacts (reserved for future UI toolchains)
+node_modules/
+dist/
+build/
+
+# Runtime and benchmark artifacts
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.log
+benchmark-results*.json
+validation-results*.json
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

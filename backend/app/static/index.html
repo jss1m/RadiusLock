@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RadiusLock — Runtime Authority Control</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <aside>
+    <div class="brand"><span>R</span> RadiusLock</div>
+    <div class="subtitle">Runtime authority control</div>
+    <nav>
+      <a class="active" href="#overview">Overview</a>
+      <a href="#capabilities">Capability Contract</a>
+      <a href="#validation">Validation Lab</a>
+      <a href="#audit">Audit Timeline</a>
+      <a href="/docs">API Reference</a>
+    </nav>
+    <div class="boundary">LOCAL DEFENSIVE LAB<br><b>Pre-execution enforcement</b></div>
+  </aside>
+  <main>
+    <header>
+      <div><p class="eyebrow">ORDER SERVICE / PROTECTED WORKLOAD</p><h1>Effective Authority</h1></div>
+      <button id="run">Run full validation</button>
+    </header>
+    <section id="overview" class="grid metrics">
+      <article><label>Risk score</label><strong id="risk">—</strong><small id="riskLevel">—</small></article>
+      <article><label>Runtime state</label><strong id="state">—</strong><small>Adaptive Capability Contraction</small></article>
+      <article><label>Current BR score</label><strong id="br">—</strong><small>Consequence weighted</small></article>
+      <article><label>Service availability</label><strong id="availability">—</strong><small id="health">—</small></article>
+    </section>
+    <section class="split" id="capabilities">
+      <article class="panel"><div class="panel-head"><h2>Capability state</h2><span class="badge">Verified contract v1</span></div><div id="capabilityLists"></div></article>
+      <article class="panel"><div class="panel-head"><h2>Enforcement outcomes</h2><span class="live">LIVE</span></div><div id="decisions" class="decision-list"></div></article>
+    </section>
+    <section class="panel" id="validation">
+      <div class="panel-head"><div><p class="eyebrow">MEASURABLE EVIDENCE</p><h2>Validation Lab</h2></div><span id="validationStatus" class="badge neutral">NOT RUN</span></div>
+      <div id="validationGrid" class="validation-grid"><p>Run the deterministic defensive scenario to generate evidence.</p></div>
+    </section>
+    <section class="panel" id="audit">
+      <div class="panel-head"><h2>Audit timeline</h2><span>Newest first</span></div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

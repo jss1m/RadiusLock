@@ -1,0 +1,18 @@
+attributes:
+  critical_asset: 25
+  admin_privilege: 30
+  credential_access: 20
+  control_plane: 35
+  lateral_destination: 15
+  backup_control: 40
+  security_control: 35
+  new_trust_relationship: 20
+base_factors:
+  criticality: 1.5
+  privilege_level: 1.8
+score_cap: 100
+normalization_factor: 0.30
+levels:
+  medium: 30
+  high: 50
+  critical: 70

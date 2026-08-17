@@ -1,0 +1,25 @@
+br_delta:
+  low: 10
+  medium: 30
+  high: 50
+  critical: 70
+impact:
+  low: 20
+  medium: 40
+  high: 70
+  critical: 90
+temporary_grant_seconds: 300
+rate_limit_requests_per_minute: 10
+rules:
+  critical_impact: DENY
+  high_impact: REQUIRE_APPROVAL
+  high_br_delta: DENY
+  contracted_high_br_delta: DENY
+  verified_low_impact: ALLOW
+  verified_medium_impact: RATE_LIMIT
+  active_temporary_grant: ALLOW_TEMPORARILY
+  normal_explicit_grant: ALLOW
+  medium_scopeable: ALLOW_REDUCED_SCOPE
+  medium_with_justification: ALLOW_TEMPORARILY
+  unverified_default: REQUIRE_APPROVAL
+  high_risk_re_expansion: DENY

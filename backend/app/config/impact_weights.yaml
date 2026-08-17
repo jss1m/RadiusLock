@@ -1,0 +1,17 @@
+factors:
+  destructive: 28
+  mass_operation: 25
+  high_rate: 12
+  irreversible: 20
+  sensitive_data: 14
+  service_availability: 18
+  security_control: 28
+  backup_recovery: 30
+  contract_deviation: 12
+thresholds:
+  low: 20
+  medium: 40
+  high: 70
+  critical: 90
+mass_operation_volume: 1000
+high_rate_per_minute: 500
